@@ -232,34 +232,96 @@
             font-style: italic;
         }
 
-        /* Victory Banner */
+        /* Victory Banner & Photo Heart Drawing */
         .victory-banner {
             margin-top: 1.5rem;
-            padding: 1.2rem 2rem;
-            background: linear-gradient(135deg, #ffffff 0%, #fce4e8 100%);
-            border: 1.5px solid var(--lily-pink);
-            border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(242, 198, 206, 0.4);
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fcf4f5 100%);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(242, 198, 206, 0.35);
             text-align: center;
             animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
         }
 
         .victory-banner.active {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .victory-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #b7445c;
+        .photo-heart-wrapper {
+            position: relative;
+            width: 260px;
+            height: 320px;
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .victory-photo-container {
+            width: 200px;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(110, 96, 93, 0.18);
+            position: relative;
+            z-index: 1;
+            border: 3px solid #ffffff;
+        }
+
+        .victory-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .heart-drawing-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .drawn-heart-line {
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+        }
+
+        .drawn-heart-sparkle {
+            opacity: 0;
+        }
+
+        .victory-banner.active .drawn-heart-line {
+            animation: drawHeartLine 1.8s ease-in-out forwards 0.2s;
+        }
+
+        .victory-banner.active .drawn-heart-line.accent {
+            animation: drawHeartLine 2s ease-in-out forwards 0.4s;
+        }
+
+        .victory-banner.active .drawn-heart-sparkle {
+            animation: fadeInSparkle 0.6s ease forwards 1.6s;
+        }
+
+        @keyframes drawHeartLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes fadeInSparkle {
+            to {
+                opacity: 1;
+            }
         }
 
         .reset-game-btn {
@@ -429,10 +491,6 @@
         <header>
             <div class="flower-badge">Always & Forever</div>
             <h1>For Eliya</h1>
-            <p class="subtitle">
-                "No matter what storms come or how life changes, I want you to know with complete peace in your heart: I
-                am right here by your side, always loving you."
-            </p>
             <div class="lily-divider">
                 <div class="divider-line"></div>
                 <!-- Lily SVG Icon -->
@@ -478,8 +536,22 @@
                 </div>
 
                 <div class="victory-banner" id="victory-banner">
-                    <div class="victory-text">
-                        <span>✨ Rayyan & Eliya are connected again ❤️ ✨</span>
+                    <div class="photo-heart-wrapper">
+                        <div class="victory-photo-container">
+                            <img src="us.jpg" alt="Rayyan & Eliya">
+                        </div>
+                        <svg class="heart-drawing-overlay" viewBox="0 0 260 320">
+                            <!-- Hand-drawn heart outline around photo -->
+                            <path class="drawn-heart-line" d="M 130 45 C 85 5, 15 35, 15 115 C 15 195, 75 255, 130 295 C 185 255, 245 195, 245 115 C 245 35, 175 5, 130 45 Z" fill="none" stroke="#c9a66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path class="drawn-heart-line accent" d="M 130 52 C 90 15, 22 42, 22 118 C 22 192, 80 248, 130 287 C 180 248, 238 192, 238 118 C 238 42, 170 15, 130 52 Z" fill="none" stroke="#f2c6ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <!-- Mini drawn hearts around corners -->
+                            <g class="drawn-heart-sparkle">
+                                <path d="M 232 42 C 227 37, 220 42, 224 48 L 232 56 L 240 48 C 244 42, 237 37, 232 42 Z" fill="#f2c6ce" stroke="#b7445c" stroke-width="1" />
+                                <path d="M 28 242 C 23 237, 16 242, 20 248 L 28 256 L 36 248 C 40 242, 33 237, 28 242 Z" fill="#f2c6ce" stroke="#b7445c" stroke-width="1" />
+                                <path d="M 228 248 C 223 243, 216 248, 220 254 L 228 262 L 236 254 C 240 248, 233 243, 228 248 Z" fill="#e8eee7" stroke="#7d937c" stroke-width="1" />
+                                <path d="M 32 38 C 27 33, 20 38, 24 44 L 32 52 L 40 44 C 44 38, 37 33, 32 38 Z" fill="#e8eee7" stroke="#7d937c" stroke-width="1" />
+                            </g>
+                        </svg>
                     </div>
                     <button class="reset-game-btn" onclick="resetGame()">Connect again</button>
                 </div>
