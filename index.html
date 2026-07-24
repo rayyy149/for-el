@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Always & Forever | For Eliya</title>
-    <meta name="description" content="A romantic interactive note for Eliya, reminding her of an everlasting love.">
+    <meta name="description" content="A gentle, heartfelt message of love for Eliya framed in soft pastel lilies.">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
         :root {
-            --bg-dark: #0d0914;
-            --rose-accent: #ff4d6d;
-            --rose-glow: #ff758f;
-            --soft-pink: #ffb3c1;
-            --gold-accent: #ffd166;
-            --glass-bg: rgba(255, 255, 255, 0.06);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --text-light: #f8f9fa;
-            --text-muted: #c8b6cf;
+            --bg-cream: #faf6f0;
+            --bg-card: rgba(255, 255, 255, 0.82);
+            --text-main: #3e3330;
+            --text-soft: #6e605d;
+            --lily-pink: #f2c6ce;
+            --lily-soft-green: #7d937c;
+            --sage-light: #e8eee7;
+            --gold-accent: #c9a66b;
+            --card-shadow: 0 15px 35px rgba(110, 96, 93, 0.08);
+            --border-soft: rgba(201, 166, 107, 0.25);
         }
 
         * {
@@ -27,17 +28,19 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            background-color: var(--bg-cream);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(242, 198, 206, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(232, 238, 231, 0.4) 0%, transparent 45%);
+            color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            selection-background-color: var(--rose-accent);
         }
 
-        /* Interactive Canvas Background */
-        #canvas-bg {
+        /* Floating Petals Canvas */
+        #petal-canvas {
             position: fixed;
             top: 0;
             left: 0;
@@ -47,200 +50,161 @@
             pointer-events: none;
         }
 
-        /* Ambient Glow Background Orbs */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.35;
-            z-index: 0;
-            pointer-events: none;
-            animation: orbFloat 18s ease-in-out infinite alternate;
-        }
-        .orb-1 {
-            width: 450px;
-            height: 450px;
-            background: #c77dff;
-            top: -100px;
-            left: -100px;
-        }
-        .orb-2 {
-            width: 500px;
-            height: 500px;
-            background: #ff4d6d;
-            bottom: -150px;
-            right: -100px;
-            animation-delay: -9s;
-        }
-
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(60px, 40px) scale(1.1); }
-            100% { transform: translate(-40px, 80px) scale(0.95); }
-        }
-
-        /* Main Container */
-        .main-wrapper {
+        .container {
             position: relative;
             z-index: 1;
-            max-width: 1000px;
+            max-width: 860px;
             margin: 0 auto;
-            padding: 2.5rem 1.5rem;
+            padding: 3rem 1.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3.5rem;
+            gap: 3rem;
         }
 
         /* Header Section */
         header {
             text-align: center;
-            margin-top: 1rem;
-            animation: fadeInDown 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 680px;
+            animation: fadeIn 1.2s ease-out;
         }
 
-        .subtitle-badge {
+        .flower-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 77, 109, 0.15);
-            border: 1px solid rgba(255, 77, 109, 0.3);
-            color: var(--soft-pink);
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
+            gap: 0.6rem;
+            color: var(--lily-soft-green);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 1.2rem;
-            box-shadow: 0 0 20px rgba(255, 77, 109, 0.2);
-        }
-
-        h1.main-title {
-            font-family: 'Great Vibes', cursive;
-            font-size: 4.5rem;
-            color: #ffffff;
-            text-shadow: 0 0 30px rgba(255, 117, 143, 0.6), 0 0 60px rgba(255, 77, 109, 0.3);
-            line-height: 1.1;
+            font-weight: 600;
             margin-bottom: 0.8rem;
         }
 
-        p.hero-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto;
+        .flower-badge::before, .flower-badge::after {
+            content: '🌸';
+            font-size: 0.85rem;
+        }
+
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.2rem;
+            color: var(--text-main);
+            line-height: 1.1;
+            margin-bottom: 0.8rem;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--text-soft);
             line-height: 1.7;
             font-style: italic;
         }
 
-        /* Section Cards Styling */
-        .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
+        /* Lily Vector Illustration Divider */
+        .lily-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            opacity: 0.75;
+        }
+
+        .lily-divider svg {
+            width: 50px;
+            height: 50px;
+            fill: none;
+            stroke: var(--gold-accent);
+            stroke-width: 1.5;
+        }
+
+        .divider-line {
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(to right, transparent, var(--gold-accent), transparent);
+        }
+
+        /* Card Container */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
             padding: 2.5rem;
             width: 100%;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .glass-card:hover {
-            border-color: rgba(255, 117, 143, 0.3);
-            box-shadow: 0 25px 50px rgba(255, 77, 109, 0.15);
+        .card:hover {
+            box-shadow: 0 20px 45px rgba(110, 96, 93, 0.12);
         }
 
-        .section-header {
+        .card-header {
             text-align: center;
             margin-bottom: 2rem;
         }
 
-        .section-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--text-light);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
+        .card-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
         }
 
-        .section-header p {
-            color: var(--text-muted);
+        .card-header p {
             font-size: 0.95rem;
+            color: var(--text-soft);
         }
 
-        /* --- Envelope / Unfold Note Section --- */
-        .envelope-container {
+        /* Interactive Lily Letter Section */
+        .letter-preview {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 1.5rem;
-            position: relative;
+            text-align: center;
         }
 
-        .envelope-btn {
-            position: relative;
-            width: 280px;
-            height: 180px;
-            background: linear-gradient(135deg, #2b132e 0%, #4a1936 100%);
-            border: 2px solid rgba(255, 117, 143, 0.4);
-            border-radius: 16px;
+        .ribbon-btn {
+            background: #ffffff;
+            border: 1px solid var(--gold-accent);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 0.8rem;
-            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(201, 166, 107, 0.15);
+            transition: all 0.3s ease;
         }
 
-        .envelope-btn:hover {
-            transform: translateY(-8px) scale(1.03);
-            border-color: var(--rose-glow);
-            box-shadow: 0 20px 45px rgba(255, 77, 109, 0.4);
-        }
-
-        .wax-seal {
-            width: 55px;
-            height: 55px;
-            background: radial-gradient(circle, #ff4d6d 0%, #b7094c 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            animation: pulseGlow 2s infinite alternate;
-        }
-
-        @keyframes pulseGlow {
-            0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
-            100% { transform: scale(1.1); box-shadow: 0 0 25px rgba(255, 77, 109, 0.9); }
-        }
-
-        .envelope-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            color: var(--soft-pink);
-            letter-spacing: 0.5px;
+        .ribbon-btn:hover {
+            background: var(--sage-light);
+            border-color: var(--lily-soft-green);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(125, 147, 124, 0.2);
         }
 
         /* Letter Modal Overlay */
-        .letter-modal {
+        .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(8, 4, 12, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(62, 51, 48, 0.4);
+            backdrop-filter: blur(6px);
             z-index: 100;
             display: flex;
             align-items: center;
@@ -251,381 +215,236 @@
             transition: opacity 0.4s ease;
         }
 
-        .letter-modal.active {
+        .modal-overlay.active {
             opacity: 1;
             pointer-events: all;
         }
 
-        .letter-content {
-            background: linear-gradient(145deg, #180e21 0%, #2a142c 100%);
-            border: 1px solid rgba(255, 182, 193, 0.25);
-            border-radius: 28px;
+        .letter-paper {
+            background: #fffdfa;
+            border: 1px solid var(--gold-accent);
+            border-radius: 16px;
             padding: 3rem 2.5rem;
-            max-width: 600px;
+            max-width: 620px;
             width: 100%;
             position: relative;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 77, 109, 0.2);
-            transform: scale(0.85) translateY(30px);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.4s ease;
         }
 
-        .letter-modal.active .letter-content {
-            transform: scale(1) translateY(0);
+        .modal-overlay.active .letter-paper {
+            transform: translateY(0) scale(1);
         }
 
-        .close-modal {
+        .close-btn {
             position: absolute;
-            top: 1.2rem;
-            right: 1.5rem;
-            background: rgba(255, 255, 255, 0.1);
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
             border: none;
-            color: var(--text-muted);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--text-soft);
             cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease;
         }
 
-        .close-modal:hover {
-            background: var(--rose-accent);
-            color: white;
+        .close-btn:hover {
+            color: var(--text-main);
         }
 
-        .letter-header {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3rem;
-            color: var(--soft-pink);
-            margin-bottom: 1.5rem;
+        .letter-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.2rem;
+            color: var(--text-main);
             text-align: center;
+            margin-bottom: 1.5rem;
         }
 
         .letter-body {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: #e9ecef;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text-main);
             margin-bottom: 2rem;
         }
 
-        .letter-footer {
-            font-family: 'Great Vibes', cursive;
-            font-size: 2.2rem;
+        .letter-signature {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.5rem;
             color: var(--gold-accent);
             text-align: right;
         }
 
-        /* --- Grid of Promises Section --- */
+        /* Promises Floral Grid */
         .promises-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
             width: 100%;
         }
 
         .promise-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
             padding: 1.8rem;
-            transition: all 0.35s ease;
+            transition: all 0.3s ease;
             position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-
-        .promise-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(to bottom, var(--rose-accent), var(--gold-accent));
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
         }
 
         .promise-card:hover {
-            background: rgba(255, 255, 255, 0.07);
-            transform: translateY(-5px);
-            border-color: rgba(255, 117, 143, 0.3);
+            transform: translateY(-4px);
+            border-color: var(--lily-pink);
+            box-shadow: 0 12px 28px rgba(242, 198, 206, 0.3);
         }
 
         .promise-icon {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
             display: inline-block;
         }
 
-        .promise-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--soft-pink);
-            margin-bottom: 0.6rem;
-        }
-
-        .promise-desc {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* --- Interactive Love Note Generator --- */
-        .love-generator {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 1.8rem;
-        }
-
-        .quote-display {
-            min-height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
+        .promise-card h3 {
+            font-family: 'Cormorant Garamond', serif;
             font-size: 1.35rem;
-            font-style: italic;
-            color: #ffffff;
-            padding: 1.2rem 2rem;
-            border-radius: 16px;
-            background: rgba(255, 77, 109, 0.08);
-            border: 1px dashed rgba(255, 117, 143, 0.3);
-            width: 100%;
-            max-width: 650px;
-            transition: all 0.3s ease;
-        }
-
-        .action-btn {
-            background: linear-gradient(135deg, #ff4d6d 0%, #c77dff 100%);
-            color: white;
-            border: none;
-            padding: 1rem 2.2rem;
-            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
             font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.35);
-            transition: all 0.3s ease;
-            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        .action-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.5);
-            background: linear-gradient(135deg, #ff758f 0%, #e0aaff 100%);
-        }
-
-        .action-btn:active {
-            transform: translateY(0) scale(0.98);
-        }
-
-        /* --- Emergency Warm Hug Button --- */
-        .hug-section {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.2rem;
-        }
-
-        .hug-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 2px solid var(--gold-accent);
-            color: var(--gold-accent);
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(255, 209, 102, 0.15);
-        }
-
-        .hug-btn:hover {
-            background: var(--gold-accent);
-            color: #000;
-            box-shadow: 0 0 35px rgba(255, 209, 102, 0.5);
-            transform: scale(1.05);
+        .promise-card p {
+            font-size: 0.92rem;
+            color: var(--text-soft);
+            line-height: 1.6;
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 2rem 0;
-            color: var(--text-muted);
+            padding: 2rem 0 1rem;
+            color: var(--text-soft);
             font-size: 0.9rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
         }
 
-        .footer-heart {
-            color: var(--rose-accent);
-            display: inline-block;
-            animation: pulseGlow 1.5s infinite alternate;
+        footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
         }
 
-        /* Animations */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1.main-title { font-size: 3.2rem; }
-            p.hero-text { font-size: 1.1rem; }
-            .glass-card { padding: 1.8rem; }
-            .letter-content { padding: 2rem 1.5rem; }
-            .letter-header { font-size: 2.3rem; }
-            .letter-body { font-size: 1.05rem; }
+        @media (max-width: 600px) {
+            h1 { font-size: 3.2rem; }
+            .container { padding: 2rem 1rem; }
+            .card { padding: 1.8rem 1.2rem; }
+            .letter-paper { padding: 2rem 1.5rem; }
+            .letter-title { font-size: 2.5rem; }
+            .letter-body { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Particle Canvas Background -->
-    <canvas id="canvas-bg"></canvas>
+    <!-- Floating Lily Petals Canvas -->
+    <canvas id="petal-canvas"></canvas>
 
-    <!-- Glowing Background Orbs -->
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-
-    <div class="main-wrapper">
+    <div class="container">
         <!-- Header -->
         <header>
-            <div class="subtitle-badge">✨ My Unwavering Promise ✨</div>
-            <h1 class="main-title">Always & Forever, Eliya</h1>
-            <p class="hero-text">
-                "No matter where life takes us, through every triumph and every trial, I want you to know one thing with absolute certainty: I am here, I love you, and I am never letting go."
+            <div class="flower-badge">White Lily & Blossom Assurance</div>
+            <h1>Always & Forever, Eliya</h1>
+            <p class="subtitle">
+                "No matter what storms come or how life changes, I want you to know with complete peace in your heart: I am right here by your side, always loving you."
             </p>
+            <div class="lily-divider">
+                <div class="divider-line"></div>
+                <!-- Lily SVG Icon -->
+                <svg viewBox="0 0 64 64">
+                    <path d="M32 8 C36 20, 48 24, 52 36 C40 38, 36 50, 32 56 C28 50, 24 38, 12 36 C16 24, 28 20, 32 8 Z" fill="none" stroke="#c9a66b" stroke-width="1.8"/>
+                    <path d="M32 20 C34 28, 42 30, 44 38 C36 39, 34 47, 32 50 C30 47, 28 39, 20 38 C22 30, 30 28, 32 20 Z" fill="none" stroke="#f2c6ce" stroke-width="1.2"/>
+                    <circle cx="32" cy="36" r="3" fill="#c9a66b"/>
+                </svg>
+                <div class="divider-line"></div>
+            </div>
         </header>
 
-        <!-- Section 1: Love Letter Envelope -->
-        <div class="glass-card">
-            <div class="section-header">
-                <h2>💌 A Special Note For You</h2>
-                <p>Click the wax seal to open my heart</p>
+        <!-- Unfolding Letter Section -->
+        <div class="card">
+            <div class="card-header">
+                <h2>💌 A Message From My Heart</h2>
+                <p>Click below to open my handwritten letter for you</p>
             </div>
-            <div class="envelope-container">
-                <button class="envelope-btn" onclick="openLetter()" aria-label="Open Love Letter">
-                    <div class="wax-seal">❤️</div>
-                    <span class="envelope-text">Tap to Read Letter</span>
+            <div class="letter-preview">
+                <button class="ribbon-btn" onclick="openModal()">
+                    <span>🪷 Read My Letter to Eliya</span>
                 </button>
             </div>
         </div>
 
-        <!-- Section 2: My Promises to You -->
-        <div class="glass-card">
-            <div class="section-header">
-                <h2>🛡️ What I Promise You, Always</h2>
-                <p>My pillars of love and commitment to you every single day</p>
+        <!-- Promises Grid -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🌿 My Promises to You</h2>
+                <p>The quiet commitments I hold in my heart every day</p>
             </div>
             <div class="promises-grid">
-                <div class="promise-card" onclick="triggerHeartBurst(event)">
-                    <div class="promise-icon">🏡</div>
-                    <div class="promise-title">Your Safe Haven</div>
-                    <div class="promise-desc">Whenever you feel overwhelmed or tired, my arms will always be your home and safe space.</div>
+                <div class="promise-card">
+                    <div class="promise-icon">🌸</div>
+                    <h3>Your Peaceful Haven</h3>
+                    <p>Whenever life gets heavy or chaotic, my arms will always be your quiet sanctuary where you can rest completely.</p>
                 </div>
 
-                <div class="promise-card" onclick="triggerHeartBurst(event)">
-                    <div class="promise-icon">🌧️</div>
-                    <div class="promise-title">Through Every Storm</div>
-                    <div class="promise-desc">Life has its ups and downs, but you will never have to face any shadow alone. We are a team.</div>
+                <div class="promise-card">
+                    <div class="promise-icon">🍃</div>
+                    <h3>Through Every Season</h3>
+                    <p>Whether in moments of joy or days of uncertainty, we stand together. You will never have to walk alone.</p>
                 </div>
 
-                <div class="promise-card" onclick="triggerHeartBurst(event)">
-                    <div class="promise-icon">💖</div>
-                    <div class="promise-title">Unconditional Love</div>
-                    <div class="promise-desc">I love you on your brightest days, your quietest moments, and every single second in between.</div>
+                <div class="promise-card">
+                    <div class="promise-icon">🪷</div>
+                    <h3>Unconditional Heart</h3>
+                    <p>I love you fully and deeply—for who you are today, for your quietest thoughts, and for everything yet to come.</p>
                 </div>
 
-                <div class="promise-card" onclick="triggerHeartBurst(event)">
-                    <div class="promise-icon">🌟</div>
-                    <div class="promise-title">Your #1 Supporter</div>
-                    <div class="promise-desc">I believe in your dreams, your strength, and your beautiful soul. I will always root for you.</div>
+                <div class="promise-card">
+                    <div class="promise-icon">✨</div>
+                    <h3>Your Constant Anchor</h3>
+                    <p>No matter what happens around us, my devotion to you is steady, unwavering, and true.</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Section 3: Interactive Love Note Generator -->
-        <div class="glass-card">
-            <div class="love-generator">
-                <div class="section-header">
-                    <h2>✨ Reminders of My Love</h2>
-                    <p>Tap below whenever you need a quick reminder of how much you mean to me</p>
-                </div>
-
-                <div class="quote-display" id="quote-box">
-                    "You are my favorite part of every day, Eliya."
-                </div>
-
-                <button class="action-btn" onclick="generateLoveNote()">
-                    <span>💖 Another Reason I Love You</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Section 4: Emergency Warm Hug -->
-        <div class="glass-card">
-            <div class="hug-section">
-                <div class="section-header">
-                    <h2>🤗 Need a Warm Hug Right Now?</h2>
-                    <p>Press this button whenever you need reassurance or a warm virtual embrace</p>
-                </div>
-                <button class="hug-btn" onclick="sendWarmHug()">
-                    <span>✨ Send a Warm Hug & Love Boost</span>
-                </button>
             </div>
         </div>
 
         <!-- Footer -->
         <footer>
-            <p>Crafted with endless love for <strong style="color: var(--soft-pink);">Eliya</strong> <span class="footer-heart">❤️</span></p>
-            <p style="font-size: 0.8rem; opacity: 0.7;">Forever & Always • No Matter What</p>
+            <p>Made with soft warmth and endless love for Eliya 🌸</p>
         </footer>
     </div>
 
     <!-- Letter Modal -->
-    <div class="letter-modal" id="letter-modal">
-        <div class="letter-content">
-            <button class="close-modal" onclick="closeLetter()" aria-label="Close Letter">&times;</button>
-            <div class="letter-header">Dearest Eliya,</div>
+    <div class="modal-overlay" id="letter-modal">
+        <div class="letter-paper">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="letter-title">Dearest Eliya,</div>
             <div class="letter-body">
-                <p>Sometimes words aren't enough to capture how deeply I care about you, but I want to make sure you never doubt it for a single moment.</p>
+                <p>I wanted to write this to remind you of something simple and everlasting.</p>
                 <br>
-                <p>No matter what challenges life brings our way, no matter how hard things may seem, my love for you is steadfast. I choose you today, tomorrow, and every day that follows.</p>
+                <p>Life can be unpredictable, but my love for you is one thing that will never sway. In quiet moments, in busy days, and through every challenge we may face, I am here for you—with all my heart, patience, and warmth.</p>
                 <br>
-                <p>Thank you for being your incredible, beautiful self. You make my life complete, and I am so grateful to walk this journey with you.</p>
+                <p>Thank you for being the beautiful light in my life. You are cherished beyond words, Eliya.</p>
             </div>
-            <div class="letter-footer">Forever Yours ❤️</div>
+            <div class="letter-signature">Forever Yours ❤️</div>
         </div>
     </div>
 
     <script>
-        /* --- Particle Canvas System --- */
-        const canvas = document.getElementById('canvas-bg');
+        /* --- Floating Gentle Lily Petals Canvas --- */
+        const canvas = document.getElementById('petal-canvas');
         const ctx = canvas.getContext('2d');
 
         let width = canvas.width = window.innerWidth;
@@ -636,29 +455,31 @@
             height = canvas.height = window.innerHeight;
         });
 
-        class Particle {
+        class Petal {
             constructor() {
                 this.reset();
             }
 
             reset() {
                 this.x = Math.random() * width;
-                this.y = height + Math.random() * 100;
-                this.size = Math.random() * 14 + 6;
-                this.speedY = Math.random() * 1.2 + 0.4;
-                this.speedX = (Math.random() - 0.5) * 0.8;
-                this.opacity = Math.random() * 0.6 + 0.2;
+                this.y = -20 - Math.random() * 50;
+                this.size = Math.random() * 12 + 8;
+                this.speedY = Math.random() * 0.8 + 0.3;
+                this.speedX = Math.sin(Math.random() * Math.PI) * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.5 + 0.3;
                 this.rotation = Math.random() * 360;
-                this.rotSpeed = (Math.random() - 0.5) * 1.5;
-                this.isHeart = Math.random() > 0.3; // 70% hearts, 30% stars
+                this.rotSpeed = (Math.random() - 0.5) * 0.8;
+                // Pastel colors: soft lily white, blush pink, soft sage
+                const colors = ['#ffffff', '#fce4e8', '#f2c6ce', '#e8eee7'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
             }
 
             update() {
-                this.y -= this.speedY;
-                this.x += this.speedX;
+                this.y += this.speedY;
+                this.x += Math.sin(this.y * 0.01) * 0.4;
                 this.rotation += this.rotSpeed;
 
-                if (this.y < -30) {
+                if (this.y > height + 20) {
                     this.reset();
                 }
             }
@@ -669,136 +490,37 @@
                 ctx.rotate((this.rotation * Math.PI) / 180);
                 ctx.globalAlpha = this.opacity;
 
-                if (this.isHeart) {
-                    ctx.fillStyle = '#ff758f';
-                    ctx.beginPath();
-                    const d = this.size;
-                    ctx.moveTo(0, 0);
-                    ctx.bezierCurveTo(-d / 2, -d / 2, -d, d / 3, 0, d);
-                    ctx.bezierCurveTo(d, d / 3, d / 2, -d / 2, 0, 0);
-                    ctx.fill();
-                } else {
-                    ctx.fillStyle = '#ffd166';
-                    ctx.font = `${this.size}px sans-serif`;
-                    ctx.fillText('✨', 0, 0);
-                }
+                // Gentle Petal Shape
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
+                ctx.quadraticCurveTo(this.size / 2, this.size / 2, 0, 0);
+                ctx.fill();
 
                 ctx.restore();
             }
         }
 
-        const particles = Array.from({ length: 35 }, () => new Particle());
+        const petals = Array.from({ length: 25 }, () => new Petal());
 
-        function animateCanvas() {
+        function animatePetals() {
             ctx.clearRect(0, 0, width, height);
-            particles.forEach(p => {
+            petals.forEach(p => {
                 p.update();
                 p.draw();
             });
-            requestAnimationFrame(animateCanvas);
+            requestAnimationFrame(animatePetals);
         }
-        animateCanvas();
+        animatePetals();
 
-        /* --- Letter Modal Logic --- */
-        function openLetter() {
-            const modal = document.getElementById('letter-modal');
-            modal.classList.add('active');
-            createBurst(window.innerWidth / 2, window.innerHeight / 2, 30);
+        /* --- Modal Functions --- */
+        function openModal() {
+            document.getElementById('letter-modal').classList.add('active');
         }
 
-        function closeLetter() {
-            const modal = document.getElementById('letter-modal');
-            modal.classList.remove('active');
-        }
-
-        /* --- Love Note Generator --- */
-        const loveNotes = [
-            "Your smile is literally the highlight of my whole week, Eliya.",
-            "I love the way your eyes light up when you're genuinely happy.",
-            "Holding your hand feels like finding home wherever we are.",
-            "I admire your kindness, your heart, and your wonderful spirit.",
-            "No matter how tough a day gets, thinking of you instantly makes it better.",
-            "You bring so much warmth, laughter, and beauty into my life.",
-            "I promise to always listen, always support you, and always love you.",
-            "You are my favorite thought, my favorite notification, and my favorite person.",
-            "I would choose you in every lifetime, without a second thought.",
-            "You make me want to be the absolute best version of myself for us."
-        ];
-
-        let lastIndex = 0;
-        function generateLoveNote() {
-            const quoteBox = document.getElementById('quote-box');
-            quoteBox.style.opacity = '0';
-            quoteBox.style.transform = 'translateY(10px)';
-
-            setTimeout(() => {
-                let nextIndex;
-                do {
-                    nextIndex = Math.floor(Math.random() * loveNotes.length);
-                } while (nextIndex === lastIndex);
-                lastIndex = nextIndex;
-
-                quoteBox.textContent = `"${loveNotes[nextIndex]}"`;
-                quoteBox.style.opacity = '1';
-                quoteBox.style.transform = 'translateY(0)';
-            }, 300);
-
-            // Small burst near button
-            const btn = event.currentTarget;
-            const rect = btn.getBoundingClientRect();
-            createBurst(rect.left + rect.width / 2, rect.top, 15);
-        }
-
-        /* --- Burst Effect --- */
-        function triggerHeartBurst(e) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
-        }
-
-        function sendWarmHug() {
-            // Full screen burst
-            createBurst(window.innerWidth * 0.3, window.innerHeight * 0.5, 25);
-            createBurst(window.innerWidth * 0.7, window.innerHeight * 0.5, 25);
-            createBurst(window.innerWidth * 0.5, window.innerHeight * 0.3, 30);
-
-            const quoteBox = document.getElementById('quote-box');
-            quoteBox.style.opacity = '0';
-            setTimeout(() => {
-                quoteBox.textContent = "🤗 Wrap yourself in a big warm hug right now! I am always right here with you, Eliya. ❤️";
-                quoteBox.style.opacity = '1';
-            }, 300);
-        }
-
-        function createBurst(x, y, count) {
-            for (let i = 0; i < count; i++) {
-                const heart = document.createElement('div');
-                heart.innerHTML = ['❤️', '💖', '✨', '💕', '🌸'][Math.floor(Math.random() * 5)];
-                heart.style.position = 'fixed';
-                heart.style.left = x + 'px';
-                heart.style.top = y + 'px';
-                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-                heart.style.pointerEvents = 'none';
-                heart.style.zIndex = '9999';
-                heart.style.transition = 'all 1.2s cubic-bezier(0.1, 0.8, 0.3, 1)';
-                
-                document.body.appendChild(heart);
-
-                const angle = Math.random() * Math.PI * 2;
-                const distance = Math.random() * 120 + 40;
-                const destX = x + Math.cos(angle) * distance;
-                const destY = y + Math.sin(angle) * distance - 40;
-
-                requestAnimationFrame(() => {
-                    heart.style.left = destX + 'px';
-                    heart.style.top = destY + 'px';
-                    heart.style.opacity = '0';
-                    heart.style.transform = `scale(${Math.random() * 0.8 + 0.5}) rotate(${Math.random() * 90 - 45}deg)`;
-                });
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 1200);
-            }
+        function closeModal() {
+            document.getElementById('letter-modal').classList.remove('active');
         }
     </script>
 </body>
