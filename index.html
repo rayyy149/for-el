@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Always & Forever | For Eliya</title>
-    <meta name="description" content="A gentle, heartfelt message of love for Eliya framed in soft pastel lilies.">
+    <meta name="description" content="An interactive romantic note and heart game for Eliya and Rayyan.">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
         :root {
             --bg-cream: #faf6f0;
-            --bg-card: rgba(255, 255, 255, 0.82);
+            --bg-card: rgba(255, 255, 255, 0.85);
             --text-main: #3e3330;
             --text-soft: #6e605d;
             --lily-pink: #f2c6ce;
@@ -39,7 +39,7 @@
             position: relative;
         }
 
-        /* Floating Petals Canvas */
+        /* Floating Petals Canvas Background */
         #petal-canvas {
             position: fixed;
             top: 0;
@@ -53,13 +53,13 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 860px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 3rem 1.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3rem;
+            gap: 2.5rem;
         }
 
         /* Header Section */
@@ -74,7 +74,7 @@
             align-items: center;
             gap: 0.6rem;
             color: var(--lily-soft-green);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 600;
@@ -103,19 +103,19 @@
             font-style: italic;
         }
 
-        /* Lily Vector Illustration Divider */
+        /* Lily Divider */
         .lily-divider {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 1rem;
-            margin: 1rem 0;
+            margin: 1rem 0 0.5rem;
             opacity: 0.75;
         }
 
         .lily-divider svg {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             fill: none;
             stroke: var(--gold-accent);
             stroke-width: 1.5;
@@ -123,7 +123,7 @@
 
         .divider-line {
             height: 1px;
-            width: 80px;
+            width: 70px;
             background: linear-gradient(to right, transparent, var(--gold-accent), transparent);
         }
 
@@ -131,7 +131,7 @@
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-soft);
-            border-radius: 20px;
+            border-radius: 24px;
             padding: 2.5rem;
             width: 100%;
             box-shadow: var(--card-shadow);
@@ -141,13 +141,9 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .card:hover {
-            box-shadow: 0 20px 45px rgba(110, 96, 93, 0.12);
-        }
-
         .card-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
         }
 
         .card-header h2 {
@@ -163,7 +159,7 @@
             color: var(--text-soft);
         }
 
-        /* Interactive Lily Letter Section */
+        /* Unfolding Letter Section */
         .letter-preview {
             display: flex;
             flex-direction: column;
@@ -175,7 +171,7 @@
         .ribbon-btn {
             background: #ffffff;
             border: 1px solid var(--gold-accent);
-            padding: 1.2rem 2.5rem;
+            padding: 1.1rem 2.4rem;
             border-radius: 50px;
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.2rem;
@@ -194,6 +190,89 @@
             border-color: var(--lily-soft-green);
             transform: translateY(-2px);
             box-shadow: 0 12px 25px rgba(125, 147, 124, 0.2);
+        }
+
+        /* --- Interactive Connect-The-Dots Game --- */
+        .game-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px dashed var(--border-soft);
+            border-radius: 20px;
+            box-shadow: inset 0 0 20px rgba(242, 198, 206, 0.2);
+            user-select: none;
+            touch-action: none;
+        }
+
+        #game-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .game-hint {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-soft);
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        /* Victory Banner */
+        .victory-banner {
+            margin-top: 1.5rem;
+            padding: 1.2rem 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fce4e8 100%);
+            border: 1.5px solid var(--lily-pink);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(242, 198, 206, 0.4);
+            text-align: center;
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+        }
+
+        .victory-banner.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .victory-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #b7445c;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .reset-game-btn {
+            background: none;
+            border: none;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 0.2rem;
+            transition: color 0.2s ease;
+        }
+
+        .reset-game-btn:hover {
+            color: var(--text-main);
         }
 
         /* Letter Modal Overlay */
@@ -246,11 +325,6 @@
             font-size: 1.5rem;
             color: var(--text-soft);
             cursor: pointer;
-            transition: color 0.2s ease;
-        }
-
-        .close-btn:hover {
-            color: var(--text-main);
         }
 
         .letter-title {
@@ -276,50 +350,6 @@
             text-align: right;
         }
 
-        /* Promises Floral Grid */
-        .promises-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-        }
-
-        .promise-card {
-            background: #ffffff;
-            border: 1px solid var(--border-soft);
-            border-radius: 16px;
-            padding: 1.8rem;
-            transition: all 0.3s ease;
-            position: relative;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
-        }
-
-        .promise-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--lily-pink);
-            box-shadow: 0 12px 28px rgba(242, 198, 206, 0.3);
-        }
-
-        .promise-icon {
-            font-size: 2rem;
-            margin-bottom: 0.8rem;
-            display: inline-block;
-        }
-
-        .promise-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .promise-card p {
-            font-size: 0.92rem;
-            color: var(--text-soft);
-            line-height: 1.6;
-        }
-
         /* Footer */
         footer {
             text-align: center;
@@ -339,13 +369,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.7); }
+            70% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
         @media (max-width: 600px) {
             h1 { font-size: 3.2rem; }
             .container { padding: 2rem 1rem; }
             .card { padding: 1.8rem 1.2rem; }
+            .canvas-container { width: 290px; height: 290px; }
             .letter-paper { padding: 2rem 1.5rem; }
-            .letter-title { font-size: 2.5rem; }
-            .letter-body { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -357,8 +392,8 @@
     <div class="container">
         <!-- Header -->
         <header>
-            <div class="flower-badge">White Lily & Blossom Assurance</div>
-            <h1>Always & Forever, Eliya</h1>
+            <div class="flower-badge">Always & Forever</div>
+            <h1>For Eliya</h1>
             <p class="subtitle">
                 "No matter what storms come or how life changes, I want you to know with complete peace in your heart: I am right here by your side, always loving you."
             </p>
@@ -378,7 +413,7 @@
         <div class="card">
             <div class="card-header">
                 <h2>💌 A Message From My Heart</h2>
-                <p>Click below to open my handwritten letter for you</p>
+                <p>Click below to open my letter for you</p>
             </div>
             <div class="letter-preview">
                 <button class="ribbon-btn" onclick="openModal()">
@@ -387,35 +422,27 @@
             </div>
         </div>
 
-        <!-- Promises Grid -->
+        <!-- Connect the Dots Game Section -->
         <div class="card">
             <div class="card-header">
-                <h2>🌿 My Promises to You</h2>
-                <p>The quiet commitments I hold in my heart every day</p>
+                <h2>💖 Connect Our Hearts</h2>
+                <p>Click or drag through the numbered dots starting at dot 1 to connect us together</p>
             </div>
-            <div class="promises-grid">
-                <div class="promise-card">
-                    <div class="promise-icon">🌸</div>
-                    <h3>Your Peaceful Haven</h3>
-                    <p>Whenever life gets heavy or chaotic, my arms will always be your quiet sanctuary where you can rest completely.</p>
+
+            <div class="game-wrapper">
+                <div class="canvas-container">
+                    <canvas id="game-canvas" width="340" height="340"></canvas>
                 </div>
 
-                <div class="promise-card">
-                    <div class="promise-icon">🍃</div>
-                    <h3>Through Every Season</h3>
-                    <p>Whether in moments of joy or days of uncertainty, we stand together. You will never have to walk alone.</p>
+                <div class="game-hint" id="game-hint">
+                    Tap Dot 1 to begin connecting our heart...
                 </div>
 
-                <div class="promise-card">
-                    <div class="promise-icon">🪷</div>
-                    <h3>Unconditional Heart</h3>
-                    <p>I love you fully and deeply—for who you are today, for your quietest thoughts, and for everything yet to come.</p>
-                </div>
-
-                <div class="promise-card">
-                    <div class="promise-icon">✨</div>
-                    <h3>Your Constant Anchor</h3>
-                    <p>No matter what happens around us, my devotion to you is steady, unwavering, and true.</p>
+                <div class="victory-banner" id="victory-banner">
+                    <div class="victory-text">
+                        <span>✨ Rayyan & Eliya are connected again ❤️ ✨</span>
+                    </div>
+                    <button class="reset-game-btn" onclick="resetGame()">Connect again</button>
                 </div>
             </div>
         </div>
@@ -438,90 +465,243 @@
                 <br>
                 <p>Thank you for being the beautiful light in my life. You are cherished beyond words, Eliya.</p>
             </div>
-            <div class="letter-signature">Forever Yours ❤️</div>
+            <div class="letter-signature">Forever Yours, Rayyan ❤️</div>
         </div>
     </div>
 
     <script>
         /* --- Floating Gentle Lily Petals Canvas --- */
-        const canvas = document.getElementById('petal-canvas');
-        const ctx = canvas.getContext('2d');
+        const petalCanvas = document.getElementById('petal-canvas');
+        const pCtx = petalCanvas.getContext('2d');
 
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
+        let pWidth = petalCanvas.width = window.innerWidth;
+        let pHeight = petalCanvas.height = window.innerHeight;
 
         window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+            pWidth = petalCanvas.width = window.innerWidth;
+            pHeight = petalCanvas.height = window.innerHeight;
+            initGame();
         });
 
         class Petal {
-            constructor() {
-                this.reset();
-            }
-
+            constructor() { this.reset(); }
             reset() {
-                this.x = Math.random() * width;
+                this.x = Math.random() * pWidth;
                 this.y = -20 - Math.random() * 50;
                 this.size = Math.random() * 12 + 8;
                 this.speedY = Math.random() * 0.8 + 0.3;
-                this.speedX = Math.sin(Math.random() * Math.PI) * 0.5 - 0.25;
                 this.opacity = Math.random() * 0.5 + 0.3;
                 this.rotation = Math.random() * 360;
                 this.rotSpeed = (Math.random() - 0.5) * 0.8;
-                // Pastel colors: soft lily white, blush pink, soft sage
                 const colors = ['#ffffff', '#fce4e8', '#f2c6ce', '#e8eee7'];
                 this.color = colors[Math.floor(Math.random() * colors.length)];
             }
-
             update() {
                 this.y += this.speedY;
                 this.x += Math.sin(this.y * 0.01) * 0.4;
                 this.rotation += this.rotSpeed;
-
-                if (this.y > height + 20) {
-                    this.reset();
-                }
+                if (this.y > pHeight + 20) this.reset();
             }
-
             draw() {
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate((this.rotation * Math.PI) / 180);
-                ctx.globalAlpha = this.opacity;
-
-                // Gentle Petal Shape
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
-                ctx.quadraticCurveTo(this.size / 2, this.size / 2, 0, 0);
-                ctx.fill();
-
-                ctx.restore();
+                pCtx.save();
+                pCtx.translate(this.x, this.y);
+                pCtx.rotate((this.rotation * Math.PI) / 180);
+                pCtx.globalAlpha = this.opacity;
+                pCtx.fillStyle = this.color;
+                pCtx.beginPath();
+                pCtx.moveTo(0, 0);
+                pCtx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
+                pCtx.quadraticCurveTo(this.size / 2, this.size / 2, 0, 0);
+                pCtx.fill();
+                pCtx.restore();
             }
         }
-
         const petals = Array.from({ length: 25 }, () => new Petal());
-
         function animatePetals() {
-            ctx.clearRect(0, 0, width, height);
-            petals.forEach(p => {
-                p.update();
-                p.draw();
-            });
+            pCtx.clearRect(0, 0, pWidth, pHeight);
+            petals.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animatePetals);
         }
         animatePetals();
 
-        /* --- Modal Functions --- */
-        function openModal() {
-            document.getElementById('letter-modal').classList.add('active');
+        /* --- Letter Modal --- */
+        function openModal() { document.getElementById('letter-modal').classList.add('active'); }
+        function closeModal() { document.getElementById('letter-modal').classList.remove('active'); }
+
+        /* --- Connect-The-Dots Game System --- */
+        const gCanvas = document.getElementById('game-canvas');
+        const gCtx = gCanvas.getContext('2d');
+        const victoryBanner = document.getElementById('victory-banner');
+        const gameHint = document.getElementById('game-hint');
+
+        let dots = [];
+        let connectedCount = 0; // index of next dot to connect
+        let isCompleted = false;
+
+        // Generate parametric heart dots
+        function generateHeartDots(cx, cy, scale, numDots) {
+            const result = [];
+            for (let i = 0; i < numDots; i++) {
+                // Angle from top center dip (-PI/2) clockwise around heart
+                const t = -Math.PI / 2 + (i / numDots) * Math.PI * 2;
+                
+                // Parametric heart formula
+                const xRaw = 16 * Math.pow(Math.sin(t), 3);
+                const yRaw = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+                result.push({
+                    id: i + 1,
+                    x: cx + xRaw * scale,
+                    y: cy + yRaw * scale,
+                    r: 12
+                });
+            }
+            return result;
         }
 
-        function closeModal() {
-            document.getElementById('letter-modal').classList.remove('active');
+        function initGame() {
+            const w = gCanvas.width = 340;
+            const h = gCanvas.height = 340;
+            dots = generateHeartDots(w / 2, h / 2 + 10, 8.5, 12);
+            connectedCount = 0;
+            isCompleted = false;
+            victoryBanner.classList.remove('active');
+            gameHint.style.display = 'block';
+            gameHint.textContent = 'Tap Dot 1 to begin connecting our heart...';
+            drawGame();
         }
+
+        function drawGame() {
+            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+
+            // Draw Heart Fill if completed
+            if (isCompleted) {
+                gCtx.beginPath();
+                gCtx.moveTo(dots[0].x, dots[0].y);
+                for (let i = 1; i < dots.length; i++) {
+                    gCtx.lineTo(dots[i].x, dots[i].y);
+                }
+                gCtx.closePath();
+                gCtx.fillStyle = 'rgba(242, 198, 206, 0.45)';
+                gCtx.fill();
+            }
+
+            // Draw Connected Lines
+            if (connectedCount > 0) {
+                gCtx.beginPath();
+                gCtx.moveTo(dots[0].x, dots[0].y);
+                const maxIndex = isCompleted ? dots.length : connectedCount;
+                for (let i = 1; i < maxIndex; i++) {
+                    gCtx.lineTo(dots[i].x, dots[i].y);
+                }
+                if (isCompleted) {
+                    gCtx.lineTo(dots[0].x, dots[0].y);
+                }
+                gCtx.strokeStyle = '#c9a66b';
+                gCtx.lineWidth = 3.5;
+                gCtx.lineCap = 'round';
+                gCtx.lineJoin = 'round';
+                gCtx.stroke();
+            }
+
+            // Draw Dots
+            dots.forEach((dot, index) => {
+                const isConnected = index < connectedCount || isCompleted;
+                const isNext = index === connectedCount && !isCompleted;
+
+                gCtx.beginPath();
+                gCtx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+
+                if (isConnected) {
+                    gCtx.fillStyle = '#7d937c';
+                } else if (isNext) {
+                    gCtx.fillStyle = '#f2c6ce';
+                } else {
+                    gCtx.fillStyle = '#ffffff';
+                }
+                gCtx.fill();
+
+                gCtx.strokeStyle = isNext ? '#b7445c' : '#c9a66b';
+                gCtx.lineWidth = isNext ? 2.5 : 1.5;
+                gCtx.stroke();
+
+                // Number label
+                gCtx.fillStyle = isConnected ? '#ffffff' : '#3e3330';
+                gCtx.font = '600 11px Plus Jakarta Sans';
+                gCtx.textAlign = 'center';
+                gCtx.textBaseline = 'middle';
+                gCtx.fillText(dot.id, dot.x, dot.y);
+            });
+        }
+
+        function handlePointer(px, py) {
+            if (isCompleted) return;
+
+            const nextDot = dots[connectedCount];
+            const dist = Math.hypot(px - nextDot.x, py - nextDot.y);
+
+            if (dist < 22) {
+                connectedCount++;
+                if (connectedCount === dots.length) {
+                    isCompleted = true;
+                    gameHint.style.display = 'none';
+                    victoryBanner.classList.add('active');
+                    triggerCelebration();
+                } else {
+                    gameHint.textContent = `Great! Next tap Dot ${connectedCount + 1}...`;
+                }
+                drawGame();
+            }
+        }
+
+        gCanvas.addEventListener('pointerdown', (e) => {
+            const rect = gCanvas.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            handlePointer(px, py);
+        });
+
+        gCanvas.addEventListener('pointermove', (e) => {
+            if (e.buttons === 1) { // Dragging
+                const rect = gCanvas.getBoundingClientRect();
+                const px = e.clientX - rect.left;
+                const py = e.clientY - rect.top;
+                handlePointer(px, py);
+            }
+        });
+
+        function triggerCelebration() {
+            // Spawn floating hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = (window.innerWidth / 2 + (Math.random() * 200 - 100)) + 'px';
+                    heart.style.top = (window.innerHeight / 2 + (Math.random() * 100 - 50)) + 'px';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '999';
+                    heart.style.transition = 'all 1.5s ease-out';
+
+                    document.body.appendChild(heart);
+
+                    requestAnimationFrame(() => {
+                        heart.style.transform = `translateY(-${Math.random() * 150 + 80}px) scale(1.3)`;
+                        heart.style.opacity = '0';
+                    });
+
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 60);
+            }
+        }
+
+        function resetGame() {
+            initGame();
+        }
+
+        // Initialize game on load
+        initGame();
     </script>
 </body>
 </html>
