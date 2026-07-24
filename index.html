@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +30,7 @@
 
         body {
             background-color: var(--bg-cream);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 20%, rgba(242, 198, 206, 0.25) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(232, 238, 231, 0.4) 0%, transparent 45%);
             color: var(--text-main);
@@ -81,7 +82,8 @@
             margin-bottom: 0.8rem;
         }
 
-        .flower-badge::before, .flower-badge::after {
+        .flower-badge::before,
+        .flower-badge::after {
             content: '🌸';
             font-size: 0.85rem;
         }
@@ -365,25 +367,58 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-15px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @keyframes bounceIn {
-            0% { opacity: 0; transform: scale(0.7); }
-            70% { transform: scale(1.05); }
-            100% { opacity: 1; transform: scale(1); }
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         @media (max-width: 600px) {
-            h1 { font-size: 3.2rem; }
-            .container { padding: 2rem 1rem; }
-            .card { padding: 1.8rem 1.2rem; }
-            .canvas-container { width: 290px; height: 290px; }
-            .letter-paper { padding: 2rem 1.5rem; }
+            h1 {
+                font-size: 3.2rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .card {
+                padding: 1.8rem 1.2rem;
+            }
+
+            .canvas-container {
+                width: 290px;
+                height: 290px;
+            }
+
+            .letter-paper {
+                padding: 2rem 1.5rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Floating Lily Petals Canvas -->
@@ -395,15 +430,19 @@
             <div class="flower-badge">Always & Forever</div>
             <h1>For Eliya</h1>
             <p class="subtitle">
-                "No matter what storms come or how life changes, I want you to know with complete peace in your heart: I am right here by your side, always loving you."
+                "No matter what storms come or how life changes, I want you to know with complete peace in your heart: I
+                am right here by your side, always loving you."
             </p>
             <div class="lily-divider">
                 <div class="divider-line"></div>
                 <!-- Lily SVG Icon -->
                 <svg viewBox="0 0 64 64">
-                    <path d="M32 8 C36 20, 48 24, 52 36 C40 38, 36 50, 32 56 C28 50, 24 38, 12 36 C16 24, 28 20, 32 8 Z" fill="none" stroke="#c9a66b" stroke-width="1.8"/>
-                    <path d="M32 20 C34 28, 42 30, 44 38 C36 39, 34 47, 32 50 C30 47, 28 39, 20 38 C22 30, 30 28, 32 20 Z" fill="none" stroke="#f2c6ce" stroke-width="1.2"/>
-                    <circle cx="32" cy="36" r="3" fill="#c9a66b"/>
+                    <path d="M32 8 C36 20, 48 24, 52 36 C40 38, 36 50, 32 56 C28 50, 24 38, 12 36 C16 24, 28 20, 32 8 Z"
+                        fill="none" stroke="#c9a66b" stroke-width="1.8" />
+                    <path
+                        d="M32 20 C34 28, 42 30, 44 38 C36 39, 34 47, 32 50 C30 47, 28 39, 20 38 C22 30, 30 28, 32 20 Z"
+                        fill="none" stroke="#f2c6ce" stroke-width="1.2" />
+                    <circle cx="32" cy="36" r="3" fill="#c9a66b" />
                 </svg>
                 <div class="divider-line"></div>
             </div>
@@ -459,11 +498,13 @@
             <button class="close-btn" onclick="closeModal()">&times;</button>
             <div class="letter-title">Dearest Eliya,</div>
             <div class="letter-body">
-                <p>I wanted to write this to remind you of something simple and everlasting.</p>
+                <p>I wanted to write this to show you how much I appreciate you and how much I want you to realise how
+                    sorry I am.</p>
                 <br>
-                <p>Life can be unpredictable, but my love for you is one thing that will never sway. In quiet moments, in busy days, and through every challenge we may face, I am here for you—with all my heart, patience, and warmth.</p>
+                <p>I'm sorry for not being there for you when you needed me the most, but I promise to be there for you
+                    from now on. I love you more than anything in the world.</p>
                 <br>
-                <p>Thank you for being the beautiful light in my life. You are cherished beyond words, Eliya.</p>
+                <p>Thank you for always giving me a chance, sayang. I won't take it for granted oke.</p>
             </div>
             <div class="letter-signature">Forever Yours, Rayyan ❤️</div>
         </div>
@@ -544,10 +585,10 @@
             for (let i = 0; i < numDots; i++) {
                 // Angle from top center dip (-PI/2) clockwise around heart
                 const t = -Math.PI / 2 + (i / numDots) * Math.PI * 2;
-                
+
                 // Parametric heart formula
                 const xRaw = 16 * Math.pow(Math.sin(t), 3);
-                const yRaw = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                const yRaw = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
 
                 result.push({
                     id: i + 1,
@@ -704,4 +745,5 @@
         initGame();
     </script>
 </body>
+
 </html>
