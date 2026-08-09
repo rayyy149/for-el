@@ -4,22 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Always & Forever | For Eliya</title>
-    <meta name="description" content="An interactive romantic note and heart game for Eliya and Rayyan.">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+    <title>For Eliya | Throw a Dart for a Memory 🎯🌸</title>
+    <meta name="description" content="A romantic pastel polaroid dart game made with endless love for Eliya.">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
         :root {
-            --bg-cream: #faf6f0;
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --text-main: #3e3330;
-            --text-soft: #6e605d;
-            --lily-pink: #f2c6ce;
-            --lily-soft-green: #7d937c;
-            --sage-light: #e8eee7;
-            --gold-accent: #c9a66b;
-            --card-shadow: 0 15px 35px rgba(110, 96, 93, 0.08);
-            --border-soft: rgba(201, 166, 107, 0.25);
+            /* Pastel Palette */
+            --bg-pastel: #fbf7f4;
+            --pastel-pink: #f7d6df;
+            --pastel-pink-soft: #fbf0f3;
+            --pastel-green: #d8ebd9;
+            --pastel-green-dark: #6e8b70;
+            --pastel-lavender: #eae4f7;
+            --pastel-yellow: #fef4d6;
+            --pastel-peach: #fce7da;
+            --text-dark: #4a3e3d;
+            --text-muted: #7c6c6b;
+            --accent-gold: #cba87c;
+            --card-shadow: 0 12px 30px rgba(124, 108, 107, 0.08);
+            --polaroid-shadow: 0 16px 32px rgba(90, 70, 68, 0.12);
         }
 
         * {
@@ -29,19 +37,22 @@
         }
 
         body {
-            background-color: var(--bg-cream);
-            background-image:
-                radial-gradient(circle at 10% 20%, rgba(242, 198, 206, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(232, 238, 231, 0.4) 0%, transparent 45%);
-            color: var(--text-main);
+            background-color: var(--bg-pastel);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(247, 214, 223, 0.35) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(216, 235, 217, 0.35) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(254, 244, 214, 0.25) 0%, transparent 50%);
+            color: var(--text-dark);
             font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
-            overflow-x: hidden;
             position: relative;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
-        /* Floating Petals Canvas Background */
-        #petal-canvas {
+        /* Canvas background for gentle floating petals & subtle minimal hearts */
+        #bg-canvas {
             position: fixed;
             top: 0;
             left: 0;
@@ -51,311 +62,416 @@
             pointer-events: none;
         }
 
-        .container {
+        .app-container {
             position: relative;
             z-index: 1;
-            max-width: 800px;
+            max-width: 1050px;
             margin: 0 auto;
-            padding: 3rem 1.5rem;
+            padding: 2.5rem 1.2rem 4rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2.5rem;
         }
 
-        /* Header Section */
+        /* Header */
         header {
             text-align: center;
-            max-width: 680px;
-            animation: fadeIn 1.2s ease-out;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .flower-badge {
+        .header-tag {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            color: var(--lily-soft-green);
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--pastel-pink);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
             font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            color: var(--pastel-green-dark);
             font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
-        .flower-badge::before,
-        .flower-badge::after {
-            content: '🌸';
-            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(247, 214, 223, 0.3);
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
         }
 
         h1 {
             font-family: 'Alex Brush', cursive;
-            font-size: 4.2rem;
-            color: var(--text-main);
-            line-height: 1.1;
-            margin-bottom: 0.8rem;
+            font-size: 4rem;
+            color: var(--text-dark);
             font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
         }
 
-        .subtitle {
+        .header-subtitle {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
-            color: var(--text-soft);
-            line-height: 1.7;
+            font-size: 1.25rem;
+            color: var(--text-muted);
             font-style: italic;
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.5;
         }
 
-        /* Lily Divider */
-        .lily-divider {
+        /* Status & Controls Bar */
+        .controls-bar {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin: 1rem 0 0.5rem;
-            opacity: 0.75;
-        }
-
-        .lily-divider svg {
-            width: 45px;
-            height: 45px;
-            fill: none;
-            stroke: var(--gold-accent);
-            stroke-width: 1.5;
-        }
-
-        .divider-line {
-            height: 1px;
-            width: 70px;
-            background: linear-gradient(to right, transparent, var(--gold-accent), transparent);
-        }
-
-        /* Card Container */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 24px;
-            padding: 2.5rem;
+            justify-content: space-between;
             width: 100%;
-            box-shadow: var(--card-shadow);
+            max-width: 920px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(247, 214, 223, 0.6);
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
             backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--card-shadow);
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .card-header {
-            text-align: center;
-            margin-bottom: 1.8rem;
-        }
-
-        .card-header h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.1rem;
-            color: var(--text-main);
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-        }
-
-        .card-header p {
-            font-size: 0.95rem;
-            color: var(--text-soft);
-        }
-
-        /* Unfolding Letter Section */
-        .letter-preview {
+        .progress-box {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
-            text-align: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
         }
 
-        .ribbon-btn {
+        .progress-dots {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .dot-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e2d9d7;
+            transition: all 0.4s ease;
+        }
+
+        .dot-indicator.active {
+            background: var(--pastel-green-dark);
+            box-shadow: 0 0 8px rgba(110, 139, 112, 0.5);
+            transform: scale(1.15);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .btn {
             background: #ffffff;
-            border: 1px solid var(--gold-accent);
-            padding: 1.1rem 2.4rem;
+            border: 1px solid var(--pastel-pink);
+            color: var(--text-dark);
+            padding: 0.55rem 1.2rem;
             border-radius: 50px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.2rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: var(--text-main);
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.8rem;
-            box-shadow: 0 8px 20px rgba(201, 166, 107, 0.15);
-            transition: all 0.3s ease;
+            gap: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
         }
 
-        .ribbon-btn:hover {
-            background: var(--sage-light);
-            border-color: var(--lily-soft-green);
+        .btn:hover {
+            background: var(--pastel-pink-soft);
+            border-color: #f0c2ce;
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(125, 147, 124, 0.2);
+            box-shadow: 0 6px 16px rgba(247, 214, 223, 0.4);
         }
 
-        /* --- Interactive Connect-The-Dots Game --- */
-        .game-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
+        .btn-primary {
+            background: linear-gradient(135deg, #f7d6df 0%, #fce7da 100%);
+            border-color: transparent;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #f3c2cf 0%, #fbd5c0 100%);
+        }
+
+        /* Polaroid Gallery Board */
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
             width: 100%;
+            max-width: 950px;
+            perspective: 1200px;
         }
 
-        .canvas-container {
+        /* Individual 3D Polaroid Card Container */
+        .polaroid-card {
             position: relative;
-            width: 340px;
-            height: 340px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px dashed var(--border-soft);
-            border-radius: 20px;
-            box-shadow: inset 0 0 20px rgba(242, 198, 206, 0.2);
-            user-select: none;
-            touch-action: none;
+            height: 370px;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        #game-canvas {
+        .polaroid-card:hover {
+            transform: translateY(-6px) rotate(0.5deg);
+        }
+
+        /* Slight natural random tilt for polaroids */
+        .polaroid-card:nth-child(1) { transform: rotate(-2deg); }
+        .polaroid-card:nth-child(2) { transform: rotate(1.5deg); }
+        .polaroid-card:nth-child(3) { transform: rotate(-1deg); }
+        .polaroid-card:nth-child(4) { transform: rotate(2deg); }
+        .polaroid-card:nth-child(5) { transform: rotate(-1.5deg); }
+
+        .polaroid-inner {
+            position: relative;
             width: 100%;
             height: 100%;
-            border-radius: 20px;
-            cursor: pointer;
+            border-radius: 12px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.34, 1.45, 0.64, 1);
+            box-shadow: var(--polaroid-shadow);
         }
 
-        .game-hint {
-            margin-top: 1rem;
-            font-size: 0.95rem;
-            color: var(--text-soft);
-            text-align: center;
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
+        /* Unturned state */
+        .polaroid-card.unturned .polaroid-inner {
+            transform: rotateY(180deg);
         }
 
-        /* Victory Banner & Photo Heart Drawing */
-        .victory-banner {
-            margin-top: 1.5rem;
-            padding: 1.5rem 1rem;
-            background: linear-gradient(135deg, #ffffff 0%, #fcf4f5 100%);
-            border: 1.5px solid var(--border-soft);
-            border-radius: 24px;
-            box-shadow: 0 12px 35px rgba(242, 198, 206, 0.35);
-            text-align: center;
-            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: none;
+        .polaroid-front,
+        .polaroid-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 1rem 1rem 1.4rem 1rem;
+            display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1rem;
-            width: 100%;
+            border: 1px solid rgba(230, 220, 218, 0.7);
         }
 
-        .victory-banner.active {
-            display: flex;
-        }
-
-        .photo-heart-wrapper {
+        /* Card Back (Turned / Face Down State) */
+        .polaroid-back {
+            background: linear-gradient(135deg, #fffdfa 0%, #fcf7f2 100%);
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            border: 2px dashed rgba(216, 235, 217, 0.9);
             position: relative;
-            width: 260px;
-            height: 320px;
+            overflow: hidden;
+        }
+
+        .polaroid-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(var(--pastel-pink) 1px, transparent 1px);
+            background-size: 16px 16px;
+            opacity: 0.35;
+        }
+
+        .target-badge {
+            position: relative;
+            z-index: 1;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid var(--pastel-pink);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0.5rem 0;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 6px 16px rgba(247, 214, 223, 0.4);
+            transition: transform 0.3s ease;
         }
 
-        .victory-photo-container {
-            width: 200px;
-            height: 250px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(110, 96, 93, 0.18);
+        .polaroid-card:hover .target-badge {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .target-title {
             position: relative;
             z-index: 1;
-            border: 3px solid #ffffff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
         }
 
-        .victory-photo-container img {
+        .target-sub {
+            position: relative;
+            z-index: 1;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .minimal-flower-icon {
+            width: 14px;
+            height: 14px;
+            fill: var(--pastel-green-dark);
+            opacity: 0.7;
+        }
+
+        /* Card Front (Unturned / Revealed Photo State) */
+        .polaroid-front {
+            transform: rotateY(180deg);
+            background: #ffffff;
+            justify-content: space-between;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            height: 235px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #f5f2ee;
+            position: relative;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .photo-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s ease;
         }
 
-        .heart-drawing-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .polaroid-card.unturned:hover .photo-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .polaroid-caption {
             width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
+            text-align: center;
+            padding-top: 0.6rem;
         }
 
-        .drawn-heart-line {
-            stroke-dasharray: 800;
-            stroke-dashoffset: 800;
+        .caption-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.1;
         }
 
-        .drawn-heart-sparkle {
-            opacity: 0;
-        }
-
-        .victory-banner.active .drawn-heart-line {
-            animation: drawHeartLine 1.8s ease-in-out forwards 0.2s;
-        }
-
-        .victory-banner.active .drawn-heart-line.accent {
-            animation: drawHeartLine 2s ease-in-out forwards 0.4s;
-        }
-
-        .victory-banner.active .drawn-heart-sparkle {
-            animation: fadeInSparkle 0.6s ease forwards 1.6s;
-        }
-
-        @keyframes drawHeartLine {
-            to {
-                stroke-dashoffset: 0;
-            }
-        }
-
-        @keyframes fadeInSparkle {
-            to {
-                opacity: 1;
-            }
-        }
-
-        .reset-game-btn {
-            background: none;
-            border: none;
-            color: var(--text-soft);
-            font-size: 0.85rem;
-            text-decoration: underline;
-            cursor: pointer;
+        .caption-message {
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.2;
             margin-top: 0.2rem;
-            transition: color 0.2s ease;
         }
 
-        .reset-game-btn:hover {
-            color: var(--text-main);
+        /* Dart Flying Element */
+        .flying-dart {
+            position: fixed;
+            width: 46px;
+            height: 46px;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
         }
 
-        /* Letter Modal Overlay */
+        /* Impact Sparkles */
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pastel-pink);
+            animation: sparklePop 0.6s ease-out forwards;
+        }
+
+        @keyframes sparklePop {
+            0% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.2) translate(var(--dx), var(--dy));
+            }
+        }
+
+        /* Celebration Card / Unlock Box */
+        .celebration-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 3rem;
+            padding: 2.2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fdf8f9 100%);
+            border: 1.5px solid var(--pastel-pink);
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(247, 214, 223, 0.4);
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .celebration-box.active {
+            display: flex;
+        }
+
+        .celeb-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .celeb-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Modal Preview for Full Photo & Note */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(62, 51, 48, 0.4);
-            backdrop-filter: blur(6px);
-            z-index: 100;
+            background: rgba(74, 62, 61, 0.45);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 1.5rem;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.35s ease;
         }
 
         .modal-overlay.active {
@@ -363,77 +479,92 @@
             pointer-events: all;
         }
 
-        .letter-paper {
-            background: #fffdfa;
-            border: 1px solid var(--gold-accent);
-            border-radius: 16px;
-            padding: 3rem 2.5rem;
-            max-width: 620px;
+        .modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 520px;
             width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
             position: relative;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
             transform: translateY(20px) scale(0.95);
-            transition: transform 0.4s ease;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
         }
 
-        .modal-overlay.active .letter-paper {
+        .modal-overlay.active .modal-card {
             transform: translateY(0) scale(1);
         }
 
-        .close-btn {
+        .close-modal-btn {
             position: absolute;
             top: 1rem;
             right: 1.2rem;
-            background: none;
+            background: var(--bg-pastel);
             border: none;
-            font-size: 1.5rem;
-            color: var(--text-soft);
-            cursor: pointer;
-        }
-
-        .letter-title {
-            font-family: 'Alex Brush', cursive;
-            font-size: 3.2rem;
-            color: var(--text-main);
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .letter-body {
-            font-family: 'Cormorant Garamond', serif;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             font-size: 1.2rem;
-            line-height: 1.9;
-            color: var(--text-main);
-            margin-bottom: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
         }
 
-        .letter-signature {
+        .close-modal-btn:hover {
+            background: var(--pastel-pink);
+            color: var(--text-dark);
+        }
+
+        .modal-photo-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-title {
             font-family: 'Alex Brush', cursive;
-            font-size: 2.5rem;
-            color: var(--gold-accent);
-            text-align: right;
+            font-size: 2.8rem;
+            color: var(--text-dark);
+        }
+
+        .modal-message {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-top: 0.5rem;
         }
 
         /* Footer */
         footer {
+            margin-top: 4rem;
             text-align: center;
-            padding: 2rem 0 1rem;
-            color: var(--text-soft);
+            color: var(--text-muted);
             font-size: 0.9rem;
         }
 
         footer p {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
         }
 
-        @keyframes fadeIn {
+        /* Animations */
+        @keyframes fadeInDown {
             from {
                 opacity: 0;
-                transform: translateY(-15px);
+                transform: translateY(-20px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -441,41 +572,23 @@
         }
 
         @keyframes bounceIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.7);
-            }
-
-            70% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
+            0% { opacity: 0; transform: scale(0.85); }
+            70% { transform: scale(1.03); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             h1 {
                 font-size: 3.2rem;
             }
-
-            .container {
-                padding: 2rem 1rem;
+            .polaroid-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
             }
-
-            .card {
-                padding: 1.8rem 1.2rem;
-            }
-
-            .canvas-container {
-                width: 290px;
-                height: 290px;
-            }
-
-            .letter-paper {
-                padding: 2rem 1.5rem;
+            .controls-bar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
             }
         }
     </style>
@@ -483,338 +596,449 @@
 
 <body>
 
-    <!-- Floating Lily Petals Canvas -->
-    <canvas id="petal-canvas"></canvas>
+    <!-- Background Canvas for Soft Floating Petals & Hearts -->
+    <canvas id="bg-canvas"></canvas>
 
-    <div class="container">
+    <!-- Flying Dart Element -->
+    <div class="flying-dart" id="flying-dart">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sleek Pastel Dart Body -->
+            <path d="M56 8L32 32L8 56L22 42L42 22L56 8Z" fill="#cba87c" />
+            <path d="M56 8L38 12L22 28L28 34L44 18L56 8Z" fill="#f7d6df" />
+            <path d="M56 8L52 26L36 42L30 36L46 20L56 8Z" fill="#d8ebd9" />
+            <circle cx="56" cy="8" r="3" fill="#6e8b70" />
+            <path d="M8 56L2 62L6 54L8 56Z" fill="#4a3e3d" />
+        </svg>
+    </div>
+
+    <div class="app-container">
         <!-- Header -->
         <header>
-            <div class="flower-badge">Always & Forever</div>
-            <h1>For Eliya</h1>
-            <div class="lily-divider">
-                <div class="divider-line"></div>
-                <!-- Lily SVG Icon -->
-                <svg viewBox="0 0 64 64">
-                    <path d="M32 8 C36 20, 48 24, 52 36 C40 38, 36 50, 32 56 C28 50, 24 38, 12 36 C16 24, 28 20, 32 8 Z"
-                        fill="none" stroke="#c9a66b" stroke-width="1.8" />
-                    <path
-                        d="M32 20 C34 28, 42 30, 44 38 C36 39, 34 47, 32 50 C30 47, 28 39, 20 38 C22 30, 30 28, 32 20 Z"
-                        fill="none" stroke="#f2c6ce" stroke-width="1.2" />
-                    <circle cx="32" cy="36" r="3" fill="#c9a66b" />
+            <div class="header-tag">
+                <svg class="minimal-flower-icon" viewBox="0 0 24 24">
+                    <path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 6 6C8.5 6 10.9 7.5 12 2Z" />
                 </svg>
-                <div class="divider-line"></div>
+                <span>For My Favorite Person 🌸</span>
             </div>
+            <h1>For Eliya</h1>
+            <p class="header-subtitle">Tap or throw a dart at each polaroid below to unturn it and reveal our special memory & message</p>
         </header>
 
-        <!-- Unfolding Letter Section -->
-        <div class="card">
-            <div class="card-header">
-                <h2>💌 A Message From My Heart</h2>
-                <p>Click below to open my letter for you</p>
+        <!-- Controls / Progress Bar -->
+        <div class="controls-bar">
+            <div class="progress-box">
+                <span>Memories Unturned: <strong id="progress-text">0 / 5</strong></span>
+                <div class="progress-dots" id="progress-dots">
+                    <div class="dot-indicator"></div>
+                    <div class="dot-indicator"></div>
+                    <div class="dot-indicator"></div>
+                    <div class="dot-indicator"></div>
+                    <div class="dot-indicator"></div>
+                </div>
             </div>
-            <div class="letter-preview">
-                <button class="ribbon-btn" onclick="openModal()">
-                    <span>🪷 Read My Letter to Eliya</span>
+
+            <div class="action-btns">
+                <button class="btn btn-primary" onclick="throwAllDarts()">
+                    🎯 Throw All Darts
+                </button>
+                <button class="btn" onclick="resetGallery()">
+                    ↺ Turn All Back
                 </button>
             </div>
         </div>
 
-        <!-- Connect the Dots Game Section -->
-        <div class="card">
-            <div class="card-header">
-                <h2>💖 Connect Our Hearts</h2>
-                <p>Click or drag through the numbered dots starting at dot 1 to connect us together</p>
-            </div>
-
-            <div class="game-wrapper">
-                <div class="canvas-container">
-                    <canvas id="game-canvas" width="340" height="340"></canvas>
-                </div>
-
-                <div class="game-hint" id="game-hint">
-                    Tap Dot 1 to begin connecting our heart...
-                </div>
-
-                <div class="victory-banner" id="victory-banner">
-                    <div class="photo-heart-wrapper">
-                        <div class="victory-photo-container">
-                            <img src="us.jpg" alt="Rayyan & Eliya">
+        <!-- Polaroid Deck / Board (Maximum 5 Pictures) -->
+        <div class="polaroid-grid" id="polaroid-grid">
+            <!-- Card 1 -->
+            <div class="polaroid-card" data-index="0" onclick="handleCardClick(this, event)">
+                <div class="polaroid-inner">
+                    <!-- Back (Target Side) -->
+                    <div class="polaroid-back">
+                        <div class="target-badge">🎯</div>
+                        <div class="target-title">Target #1</div>
+                        <div class="target-sub">
+                            <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+                            <span>Tap to Throw Dart</span>
                         </div>
-                        <svg class="heart-drawing-overlay" viewBox="0 0 260 320">
-                            <!-- Hand-drawn heart outline around photo -->
-                            <path class="drawn-heart-line" d="M 130 45 C 85 5, 15 35, 15 115 C 15 195, 75 255, 130 295 C 185 255, 245 195, 245 115 C 245 35, 175 5, 130 45 Z" fill="none" stroke="#c9a66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                            <path class="drawn-heart-line accent" d="M 130 52 C 90 15, 22 42, 22 118 C 22 192, 80 248, 130 287 C 180 248, 238 192, 238 118 C 238 42, 170 15, 130 52 Z" fill="none" stroke="#f2c6ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <!-- Mini drawn hearts around corners -->
-                            <g class="drawn-heart-sparkle">
-                                <path d="M 232 42 C 227 37, 220 42, 224 48 L 232 56 L 240 48 C 244 42, 237 37, 232 42 Z" fill="#f2c6ce" stroke="#b7445c" stroke-width="1" />
-                                <path d="M 28 242 C 23 237, 16 242, 20 248 L 28 256 L 36 248 C 40 242, 33 237, 28 242 Z" fill="#f2c6ce" stroke="#b7445c" stroke-width="1" />
-                                <path d="M 228 248 C 223 243, 216 248, 220 254 L 228 262 L 236 254 C 240 248, 233 243, 228 248 Z" fill="#e8eee7" stroke="#7d937c" stroke-width="1" />
-                                <path d="M 32 38 C 27 33, 20 38, 24 44 L 32 52 L 40 44 C 44 38, 37 33, 32 38 Z" fill="#e8eee7" stroke="#7d937c" stroke-width="1" />
-                            </g>
-                        </svg>
                     </div>
-                    <button class="reset-game-btn" onclick="resetGame()">Connect again</button>
+                    <!-- Front (Revealed Photo Side) -->
+                    <div class="polaroid-front">
+                        <div class="photo-wrapper">
+                            <img src="us.jpg" alt="Us Together" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">
+                            <div class="caption-title">Us Together 💖</div>
+                            <div class="caption-message">Every moment with you makes my whole world brighter.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- Card 2 -->
+            <div class="polaroid-card" data-index="1" onclick="handleCardClick(this, event)">
+                <div class="polaroid-inner">
+                    <div class="polaroid-back">
+                        <div class="target-badge">🌸</div>
+                        <div class="target-title">Target #2</div>
+                        <div class="target-sub">
+                            <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+                            <span>Tap to Throw Dart</span>
+                        </div>
+                    </div>
+                    <div class="polaroid-front">
+                        <div class="photo-wrapper">
+                            <img src="photo2.jpg" alt="Sunset Walks" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">
+                            <div class="caption-title">Sunset Walks 🌅</div>
+                            <div class="caption-message">Hand in hand, walking into every tomorrow together.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="polaroid-card" data-index="2" onclick="handleCardClick(this, event)">
+                <div class="polaroid-inner">
+                    <div class="polaroid-back">
+                        <div class="target-badge">☕</div>
+                        <div class="target-title">Target #3</div>
+                        <div class="target-sub">
+                            <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+                            <span>Tap to Throw Dart</span>
+                        </div>
+                    </div>
+                    <div class="polaroid-front">
+                        <div class="photo-wrapper">
+                            <img src="photo3.jpg" alt="Cozy Days" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">
+                            <div class="caption-title">Cozy Moments ☕</div>
+                            <div class="caption-message">The quiet, simple days with you mean everything to me.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="polaroid-card" data-index="3" onclick="handleCardClick(this, event)">
+                <div class="polaroid-inner">
+                    <div class="polaroid-back">
+                        <div class="target-badge">✨</div>
+                        <div class="target-title">Target #4</div>
+                        <div class="target-sub">
+                            <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+                            <span>Tap to Throw Dart</span>
+                        </div>
+                    </div>
+                    <div class="polaroid-front">
+                        <div class="photo-wrapper">
+                            <img src="photo4.jpg" alt="Starry Nights" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">
+                            <div class="caption-title">Starry Nights ✨</div>
+                            <div class="caption-message">Under every night sky, you are always my favorite view.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="polaroid-card" data-index="4" onclick="handleCardClick(this, event)">
+                <div class="polaroid-inner">
+                    <div class="polaroid-back">
+                        <div class="target-badge">💌</div>
+                        <div class="target-title">Target #5</div>
+                        <div class="target-sub">
+                            <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+                            <span>Tap to Throw Dart</span>
+                        </div>
+                    </div>
+                    <div class="polaroid-front">
+                        <div class="photo-wrapper">
+                            <img src="photo5.jpg" alt="Forever Yours" loading="lazy">
+                        </div>
+                        <div class="polaroid-caption">
+                            <div class="caption-title">Forever & Always 🌸</div>
+                            <div class="caption-message">Thank you for being my warmth, my joy, and my love.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Box upon revealing all 5 -->
+        <div class="celebration-box" id="celebration-box">
+            <div class="celeb-title">All Memories Unlocked! 💖</div>
+            <p class="celeb-text">You hit every target, Eliya! You are my absolute favorite person in the world, and I love you so much.</p>
+            <button class="btn btn-primary" onclick="openLoveLetterModal()">
+                💌 Read Special Note
+            </button>
         </div>
 
         <!-- Footer -->
         <footer>
-            <p>Made with soft warmth and endless love for Eliya 🌸</p>
+            <p>
+                Made with pastel warmth & endless love for Eliya 
+                <svg class="minimal-flower-icon" viewBox="0 0 24 24"><path d="M12 2C13.1 4.5 15.5 6 18 6C18 8.5 16.5 10.9 14 12C16.5 13.1 18 15.5 18 18C15.5 18 13.1 16.5 12 14C10.9 16.5 8.5 18 6 18C6 15.5 7.5 13.1 10 12C7.5 10.9 6 8.5 12 2Z"/></svg>
+            </p>
         </footer>
     </div>
 
-    <!-- Letter Modal -->
-    <div class="modal-overlay" id="letter-modal">
-        <div class="letter-paper">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
-            <div class="letter-title">Dearest Eliya,</div>
-            <div class="letter-body">
-                <p>I wanted to write this to show you how much I appreciate you and how much I want you to realise how
-                    sorry I am.</p>
-                <br>
-                <p>I'm sorry for not being there for you when you needed me the most, but I promise to be there for you
-                    from now on. I love you more than anything in the world.</p>
-                <br>
-                <p>Thank you for always giving me a chance, sayang. I won't take it for granted oke.</p>
-            </div>
-            <div class="letter-signature">Forever Yours, Rayyan ❤️</div>
+    <!-- Zoom / Detail Modal -->
+    <div class="modal-overlay" id="photo-modal" onclick="closePhotoModal(event)">
+        <div class="modal-card">
+            <button class="close-modal-btn" onclick="closePhotoModal(event)">&times;</button>
+            <img class="modal-photo-img" id="modal-img" src="" alt="Memory">
+            <div class="modal-title" id="modal-title">Memory Title</div>
+            <div class="modal-message" id="modal-msg">Memory message...</div>
         </div>
     </div>
 
     <script>
-        /* --- Floating Gentle Lily Petals Canvas --- */
-        const petalCanvas = document.getElementById('petal-canvas');
-        const pCtx = petalCanvas.getContext('2d');
+        /* --- Audio Synthesizer (Dart Impact Thud) --- */
+        let audioCtx;
+        function playImpactSound() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        let pWidth = petalCanvas.width = window.innerWidth;
-        let pHeight = petalCanvas.height = window.innerHeight;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.12);
+
+                gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        /* --- Ambient Background Canvas (Pastel Petals & Minimal Hearts) --- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
 
         window.addEventListener('resize', () => {
-            pWidth = petalCanvas.width = window.innerWidth;
-            pHeight = petalCanvas.height = window.innerHeight;
-            initGame();
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         });
 
-        class Petal {
+        class FloatingParticle {
             constructor() { this.reset(); }
             reset() {
-                this.x = Math.random() * pWidth;
-                this.y = -20 - Math.random() * 50;
-                this.size = Math.random() * 12 + 8;
-                this.speedY = Math.random() * 0.8 + 0.3;
-                this.opacity = Math.random() * 0.5 + 0.3;
+                this.x = Math.random() * width;
+                this.y = -20 - Math.random() * 40;
+                this.size = Math.random() * 10 + 6;
+                this.speedY = Math.random() * 0.6 + 0.3;
+                this.speedX = Math.sin(Math.random() * Math.PI) * 0.4;
+                this.opacity = Math.random() * 0.45 + 0.25;
                 this.rotation = Math.random() * 360;
-                this.rotSpeed = (Math.random() - 0.5) * 0.8;
-                const colors = ['#ffffff', '#fce4e8', '#f2c6ce', '#e8eee7'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotSpeed = (Math.random() - 0.5) * 0.6;
+                this.isHeart = Math.random() < 0.25; // minimal hearts ratio
+                const pastelColors = ['#f7d6df', '#d8ebd9', '#eae4f7', '#fef4d6', '#fce7da'];
+                this.color = pastelColors[Math.floor(Math.random() * pastelColors.length)];
             }
             update() {
                 this.y += this.speedY;
-                this.x += Math.sin(this.y * 0.01) * 0.4;
+                this.x += Math.sin(this.y * 0.008) * 0.5;
                 this.rotation += this.rotSpeed;
-                if (this.y > pHeight + 20) this.reset();
+                if (this.y > height + 20) this.reset();
             }
             draw() {
-                pCtx.save();
-                pCtx.translate(this.x, this.y);
-                pCtx.rotate((this.rotation * Math.PI) / 180);
-                pCtx.globalAlpha = this.opacity;
-                pCtx.fillStyle = this.color;
-                pCtx.beginPath();
-                pCtx.moveTo(0, 0);
-                pCtx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
-                pCtx.quadraticCurveTo(this.size / 2, this.size / 2, 0, 0);
-                pCtx.fill();
-                pCtx.restore();
-            }
-        }
-        const petals = Array.from({ length: 25 }, () => new Petal());
-        function animatePetals() {
-            pCtx.clearRect(0, 0, pWidth, pHeight);
-            petals.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animatePetals);
-        }
-        animatePetals();
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
 
-        /* --- Letter Modal --- */
-        function openModal() { document.getElementById('letter-modal').classList.add('active'); }
-        function closeModal() { document.getElementById('letter-modal').classList.remove('active'); }
-
-        /* --- Connect-The-Dots Game System --- */
-        const gCanvas = document.getElementById('game-canvas');
-        const gCtx = gCanvas.getContext('2d');
-        const victoryBanner = document.getElementById('victory-banner');
-        const gameHint = document.getElementById('game-hint');
-
-        let dots = [];
-        let connectedCount = 0; // index of next dot to connect
-        let isCompleted = false;
-
-        // Generate parametric heart dots
-        function generateHeartDots(cx, cy, scale, numDots) {
-            const result = [];
-            for (let i = 0; i < numDots; i++) {
-                // Angle from top center dip (-PI/2) clockwise around heart
-                const t = -Math.PI / 2 + (i / numDots) * Math.PI * 2;
-
-                // Parametric heart formula
-                const xRaw = 16 * Math.pow(Math.sin(t), 3);
-                const yRaw = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-
-                result.push({
-                    id: i + 1,
-                    x: cx + xRaw * scale,
-                    y: cy + yRaw * scale,
-                    r: 12
-                });
-            }
-            return result;
-        }
-
-        function initGame() {
-            const w = gCanvas.width = 340;
-            const h = gCanvas.height = 340;
-            dots = generateHeartDots(w / 2, h / 2 + 10, 8.5, 12);
-            connectedCount = 0;
-            isCompleted = false;
-            victoryBanner.classList.remove('active');
-            gameHint.style.display = 'block';
-            gameHint.textContent = 'Tap Dot 1 to begin connecting our heart...';
-            drawGame();
-        }
-
-        function drawGame() {
-            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
-
-            // Draw Heart Fill if completed
-            if (isCompleted) {
-                gCtx.beginPath();
-                gCtx.moveTo(dots[0].x, dots[0].y);
-                for (let i = 1; i < dots.length; i++) {
-                    gCtx.lineTo(dots[i].x, dots[i].y);
-                }
-                gCtx.closePath();
-                gCtx.fillStyle = 'rgba(242, 198, 206, 0.45)';
-                gCtx.fill();
-            }
-
-            // Draw Connected Lines
-            if (connectedCount > 0) {
-                gCtx.beginPath();
-                gCtx.moveTo(dots[0].x, dots[0].y);
-                const maxIndex = isCompleted ? dots.length : connectedCount;
-                for (let i = 1; i < maxIndex; i++) {
-                    gCtx.lineTo(dots[i].x, dots[i].y);
-                }
-                if (isCompleted) {
-                    gCtx.lineTo(dots[0].x, dots[0].y);
-                }
-                gCtx.strokeStyle = '#c9a66b';
-                gCtx.lineWidth = 3.5;
-                gCtx.lineCap = 'round';
-                gCtx.lineJoin = 'round';
-                gCtx.stroke();
-            }
-
-            // Draw Dots
-            dots.forEach((dot, index) => {
-                const isConnected = index < connectedCount || isCompleted;
-                const isNext = index === connectedCount && !isCompleted;
-
-                gCtx.beginPath();
-                gCtx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
-
-                if (isConnected) {
-                    gCtx.fillStyle = '#7d937c';
-                } else if (isNext) {
-                    gCtx.fillStyle = '#f2c6ce';
+                if (this.isHeart) {
+                    // Minimal Heart Path
+                    ctx.beginPath();
+                    const s = this.size * 0.6;
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-s, -s, -s * 1.5, s * 0.5, 0, s * 1.4);
+                    ctx.bezierCurveTo(s * 1.5, s * 0.5, s, -s, 0, 0);
+                    ctx.fill();
                 } else {
-                    gCtx.fillStyle = '#ffffff';
+                    // Soft Petal Path
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
+                    ctx.quadraticCurveTo(this.size / 2, this.size / 2, 0, 0);
+                    ctx.fill();
                 }
-                gCtx.fill();
+                ctx.restore();
+            }
+        }
 
-                gCtx.strokeStyle = isNext ? '#b7445c' : '#c9a66b';
-                gCtx.lineWidth = isNext ? 2.5 : 1.5;
-                gCtx.stroke();
+        const particles = Array.from({ length: 22 }, () => new FloatingParticle());
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
 
-                // Number label
-                gCtx.fillStyle = isConnected ? '#ffffff' : '#3e3330';
-                gCtx.font = '600 11px Plus Jakarta Sans';
-                gCtx.textAlign = 'center';
-                gCtx.textBaseline = 'middle';
-                gCtx.fillText(dot.id, dot.x, dot.y);
+        /* --- Polaroid Dart Interaction Logic --- */
+        let unturnedCount = 0;
+        const totalCards = 5;
+
+        function handleCardClick(cardElem, event) {
+            // If already unturned, open zoom modal
+            if (cardElem.classList.contains('unturned')) {
+                openPhotoModalFromCard(cardElem);
+                return;
+            }
+
+            // Target coordinates
+            const rect = cardElem.getBoundingClientRect();
+            const targetX = event ? event.clientX : rect.left + rect.width / 2;
+            const targetY = event ? event.clientY : rect.top + rect.height / 2;
+
+            launchDart(targetX, targetY, () => {
+                unturnCard(cardElem);
             });
         }
 
-        function handlePointer(px, py) {
-            if (isCompleted) return;
+        function launchDart(targetX, targetY, callback) {
+            const dart = document.getElementById('flying-dart');
+            
+            // Start dart from bottom center/off-screen
+            const startX = window.innerWidth / 2;
+            const startY = window.innerHeight + 60;
 
-            const nextDot = dots[connectedCount];
-            const dist = Math.hypot(px - nextDot.x, py - nextDot.y);
+            dart.style.transition = 'none';
+            dart.style.left = `${startX}px`;
+            dart.style.top = `${startY}px`;
+            dart.style.transform = 'translate(-50%, -50%) scale(1.6) rotate(-35deg)';
+            dart.style.opacity = '1';
 
-            if (dist < 22) {
-                connectedCount++;
-                if (connectedCount === dots.length) {
-                    isCompleted = true;
-                    gameHint.style.display = 'none';
-                    victoryBanner.classList.add('active');
-                    triggerCelebration();
-                } else {
-                    gameHint.textContent = `Great! Next tap Dot ${connectedCount + 1}...`;
-                }
-                drawGame();
+            // Force reflow
+            dart.offsetHeight;
+
+            // Animate dart towards target
+            dart.style.transition = 'all 0.38s cubic-bezier(0.1, 0.85, 0.25, 1)';
+            dart.style.left = `${targetX}px`;
+            dart.style.top = `${targetY}px`;
+            dart.style.transform = 'translate(-50%, -50%) scale(0.9) rotate(-15deg)';
+
+            setTimeout(() => {
+                playImpactSound();
+                createSparkles(targetX, targetY);
+
+                // Hide dart after impact
+                dart.style.opacity = '0';
+                if (callback) callback();
+            }, 380);
+        }
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle-particle';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 45 + 15;
+                const dx = `${Math.cos(angle) * dist}px`;
+                const dy = `${Math.sin(angle) * dist}px`;
+                
+                sparkle.style.left = `${x}px`;
+                sparkle.style.top = `${y}px`;
+                sparkle.style.setProperty('--dx', dx);
+                sparkle.style.setProperty('--dy', dy);
+
+                const colors = ['#f7d6df', '#d8ebd9', '#cba87c', '#eae4f7'];
+                sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 600);
             }
         }
 
-        gCanvas.addEventListener('pointerdown', (e) => {
-            const rect = gCanvas.getBoundingClientRect();
-            const px = e.clientX - rect.left;
-            const py = e.clientY - rect.top;
-            handlePointer(px, py);
-        });
+        function unturnCard(cardElem) {
+            if (cardElem.classList.contains('unturned')) return;
 
-        gCanvas.addEventListener('pointermove', (e) => {
-            if (e.buttons === 1) { // Dragging
-                const rect = gCanvas.getBoundingClientRect();
-                const px = e.clientX - rect.left;
-                const py = e.clientY - rect.top;
-                handlePointer(px, py);
-            }
-        });
+            cardElem.classList.add('unturned');
+            unturnedCount++;
 
-        function triggerCelebration() {
-            // Spawn floating hearts
-            for (let i = 0; i < 20; i++) {
+            updateProgress();
+
+            if (unturnedCount === totalCards) {
                 setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
-                    heart.style.position = 'fixed';
-                    heart.style.left = (window.innerWidth / 2 + (Math.random() * 200 - 100)) + 'px';
-                    heart.style.top = (window.innerHeight / 2 + (Math.random() * 100 - 50)) + 'px';
-                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-                    heart.style.pointerEvents = 'none';
-                    heart.style.zIndex = '999';
-                    heart.style.transition = 'all 1.5s ease-out';
-
-                    document.body.appendChild(heart);
-
-                    requestAnimationFrame(() => {
-                        heart.style.transform = `translateY(-${Math.random() * 150 + 80}px) scale(1.3)`;
-                        heart.style.opacity = '0';
-                    });
-
-                    setTimeout(() => heart.remove(), 1500);
-                }, i * 60);
+                    document.getElementById('celebration-box').classList.add('active');
+                    document.getElementById('celebration-box').scrollIntoView({ behavior: 'smooth' });
+                }, 600);
             }
         }
 
-        function resetGame() {
-            initGame();
+        function updateProgress() {
+            document.getElementById('progress-text').textContent = `${unturnedCount} / ${totalCards}`;
+            const dots = document.querySelectorAll('.dot-indicator');
+            dots.forEach((dot, idx) => {
+                if (idx < unturnedCount) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
         }
 
-        // Initialize game on load
-        initGame();
+        function throwAllDarts() {
+            const cards = document.querySelectorAll('.polaroid-card:not(.unturned)');
+            if (cards.length === 0) return;
+
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    const rect = card.getBoundingClientRect();
+                    const targetX = rect.left + rect.width / 2;
+                    const targetY = rect.top + rect.height / 2;
+                    launchDart(targetX, targetY, () => {
+                        unturnCard(card);
+                    });
+                }, index * 450);
+            });
+        }
+
+        function resetGallery() {
+            const cards = document.querySelectorAll('.polaroid-card');
+            cards.forEach(card => card.classList.remove('unturned'));
+            unturnedCount = 0;
+            updateProgress();
+            document.getElementById('celebration-box').classList.remove('active');
+        }
+
+        /* --- Modal Zoom View --- */
+        function openPhotoModalFromCard(cardElem) {
+            const img = cardElem.querySelector('.photo-wrapper img').src;
+            const title = cardElem.querySelector('.caption-title').textContent;
+            const message = cardElem.querySelector('.caption-message').textContent;
+
+            document.getElementById('modal-img').src = img;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-msg').textContent = message;
+            document.getElementById('photo-modal').classList.add('active');
+        }
+
+        function openLoveLetterModal() {
+            document.getElementById('modal-img').src = 'us.jpg';
+            document.getElementById('modal-title').textContent = 'Dearest Eliya 🌸';
+            document.getElementById('modal-msg').textContent = "I wanted to create something sweet to show you how deeply I care about you. Every picture we take and every moment we share is a memory I treasure forever. I love you more than words can express! ❤️";
+            document.getElementById('photo-modal').classList.add('active');
+        }
+
+        function closePhotoModal(event) {
+            if (event.target.id === 'photo-modal' || event.target.classList.contains('close-modal-btn')) {
+                document.getElementById('photo-modal').classList.remove('active');
+            }
+        }
     </script>
 </body>
 
